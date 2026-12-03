@@ -197,6 +197,19 @@ export default function Projects() {
       ],
       link: '/logpose'
     },
+    {
+      id: 'mfeishin',
+      title: t('items.mfeishin.title'),
+      category: t('items.mfeishin.category'),
+      description: t('items.mfeishin.description'),
+      techStack: [
+        t('items.mfeishin.techStack.0'),
+        t('items.mfeishin.techStack.1'),
+        t('items.mfeishin.techStack.2'),
+        t('items.mfeishin.techStack.3')
+      ],
+      link: '/m-feishin'
+    },
   ].filter((project) => !project.hidden && !NINTENDO_PROJECT_IDS.includes(project.id));
 
   useEffect(() => {

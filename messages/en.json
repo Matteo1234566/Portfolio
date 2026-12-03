@@ -449,6 +449,17 @@
           "3": "JSON Search"
         }
       },
+      "mfeishin": {
+        "title": "m-feishin",
+        "category": "Android Music Client",
+        "description": "Native Android and Android TV client for Navidrome, Jellyfin and Subsonic: a Kotlin + Compose port of Feishin with Media3 playback, adaptive buffering and synced lyrics.",
+        "techStack": {
+          "0": "Kotlin",
+          "1": "Jetpack Compose",
+          "2": "Media3",
+          "3": "Android TV"
+        }
+      },
       "tauros": {
         "title": "Tauros",
         "category": "ROM Hack Workbench",
@@ -2488,6 +2499,231 @@
       "desc": "Explore the Rust + SvelteKit source code, run the CLI scanner, or grab the latest Linux release on GitHub.",
       "link_repo": "Open repository",
       "link_releases": "Browse Releases"
+    }
+  },
+  "MFeishin": {
+    "badge": "Kotlin · Compose · Media3 · Android TV",
+    "tagline": "Your self-hosted music library, native on phone and TV",
+    "description": "m-feishin is a native Android client for self-hosted music servers — Navidrome, Jellyfin and any Subsonic-compatible backend. One APK runs on phones and on Android TV.",
+    "supporting": "It started as a port of Feishin, the desktop player, and follows its behavior closely: same server support, same queue logic, same lyrics providers. The UI is rebuilt from scratch in Jetpack Compose and playback runs on Media3 ExoPlayer.",
+    "chips": {
+      "0": "Navidrome · Jellyfin · Subsonic",
+      "1": "One APK, phone + TV",
+      "2": "Adaptive buffering",
+      "3": "GPL-3.0"
+    },
+    "cta_repo": "View Repository",
+    "cta_release": "Download APK",
+    "cta_architecture": "Explore Architecture",
+    "heroCard": {
+      "label": "Release & port status",
+      "status": "v1.5 released",
+      "serversTitle": "One controller, three backends",
+      "serversDesc": "A single ApiController reads the active server and hands back the Jellyfin, Navidrome or Subsonic repository — each one normalizing responses to shared domain models.",
+      "loopTitle": "Browse → Queue → Play → Sing along",
+      "loopDesc": "Library browsing, Up Next queue, background playback with MediaSession controls and synced lyrics picked automatically from four providers.",
+      "verified": {
+        "0": "Android TV interface soak-tested on a 1.5 GB box: 300-album library, rapid skips, 10 minutes of playback with memory flat around 76 MB",
+        "1": "Up Next ordering rules ported from Feishin as pure functions and covered by unit tests",
+        "2": "Kept in sync with upstream Feishin fixes after v1.17.0 (Up Next queue, Subsonic artist fallback, safe skip-forward)"
+      }
+    },
+    "capabilitiesLabel": "Core Features",
+    "capabilitiesTitle": "A desktop-grade player, rebuilt for Android",
+    "capabilitiesSubtitle": "Feishin's behavior, mapped one subsystem at a time onto native Android building blocks.",
+    "capabilities": {
+      "servers": {
+        "title": "Multi-server, switch any time",
+        "desc": "Save multiple Navidrome, Jellyfin and Subsonic servers and switch between them. Browse home, albums, artists, songs, playlists, genres, folders, radio, favorites and search."
+      },
+      "playback": {
+        "title": "Media3 playback engine",
+        "desc": "Background playback with notification and lock-screen controls, gapless playback, optional server-side transcoding, a 512 MB on-disk stream cache and buffering tuned for mobile data."
+      },
+      "lyrics": {
+        "title": "Synced lyrics, best match wins",
+        "desc": "LrcLib, Genius, NetEase and SimpMusic are pluggable providers wired with Hilt multibinding; results are scored on title and artist similarity and the best match is picked automatically."
+      },
+      "tv": {
+        "title": "Android TV from the same APK",
+        "desc": "A dedicated Compose for TV interface built for the remote: D-pad navigation with focus restore, two-pane detail screens, full-screen now playing with lyrics and queue, TV-specific settings."
+      }
+    },
+    "explorer": {
+      "eyebrow": "Interactive Technical Breakdown",
+      "title": "Inside the port",
+      "description": "Explore how requests flow through the app, how each Feishin subsystem maps onto Android, and which live signals steer the buffering policy.",
+      "tabs": {
+        "layers": "Architecture",
+        "port": "Port map",
+        "playback": "Adaptive buffering"
+      },
+      "contractLabel": "Responsibility",
+      "layers": {
+        "0": {
+          "badge": "UI",
+          "title": "Compose screens + ViewModels",
+          "path": "ui/screens · ui/tv",
+          "summary": "Each library view is a Compose screen backed by a ViewModel exposing StateFlow. Phone and TV interfaces share the same ViewModels, repositories and player.",
+          "contract": "Render state, forward user intents. No direct network or player access from composables."
+        },
+        "1": {
+          "badge": "Dispatch",
+          "title": "ApiController",
+          "path": "data/api/controller",
+          "summary": "The Android analog of Feishin's controller.ts: reads the active server from AuthPreferences, builds a Retrofit instance and returns the matching MusicRepository.",
+          "contract": "One entry point for every server call, so screens never know which backend is active."
+        },
+        "2": {
+          "badge": "Backends",
+          "title": "Jellyfin · Navidrome · Subsonic",
+          "path": "data/api/*",
+          "summary": "Retrofit + OkHttp + kotlinx.serialization per server. Navidrome extends the Subsonic repository with its own overrides; Subsonic uses per-request MD5 token auth.",
+          "contract": "Normalize every raw response into the shared domain types — an endpoint change touches every relevant backend."
+        },
+        "3": {
+          "badge": "Domain",
+          "title": "Shared domain model",
+          "path": "domain/model/DomainTypes.kt",
+          "summary": "A Kotlin port of Feishin's domain-types.ts: Song, Album, Artist, Playlist, Genre, Folder, RadioStation, queue and query types, all server-agnostic.",
+          "contract": "Keep upper layers portable: screens and player only speak domain types."
+        },
+        "4": {
+          "badge": "Player",
+          "title": "PlayerController + PlaybackService",
+          "path": "player/",
+          "summary": "A Media3 MediaSessionService with ExoPlayer, an adaptive LoadControl, crossfade envelope, sleep timer and a persisted queue restored on launch.",
+          "contract": "Own playback state and expose it as StateFlows; survive the UI going away."
+        }
+      },
+      "port": {
+        "0": {
+          "from": "Zustand stores",
+          "to": "ViewModel + StateFlow"
+        },
+        "1": {
+          "from": "React Query",
+          "to": "Repository + Flow caching"
+        },
+        "2": {
+          "from": "React Router",
+          "to": "Navigation Compose"
+        },
+        "3": {
+          "from": "Mantine UI",
+          "to": "Material 3 + Compose for TV"
+        },
+        "4": {
+          "from": "MPV / Web Audio",
+          "to": "Media3 ExoPlayer"
+        },
+        "5": {
+          "from": "electron-store / IndexedDB",
+          "to": "DataStore Preferences"
+        },
+        "6": {
+          "from": "Axios / ts-rest",
+          "to": "Retrofit + OkHttp"
+        },
+        "7": {
+          "from": "MPRIS / media keys",
+          "to": "MediaSession + notification"
+        }
+      },
+      "portNote": "Desktop-only features (Discord RPC, table drag-and-drop, sidebar tweaks) are intentionally skipped; everything else follows upstream behavior.",
+      "playbackIntro": "ExoPlayer fixes buffer durations at construction, so a custom AdaptiveLoadControl caps lookahead at a runtime-mutable target. The same target governs how much of the next track gets prefetched.",
+      "signals": {
+        "0": {
+          "name": "Network type",
+          "value": "Wi-Fi ↑ / cellular ↓",
+          "note": "Metered or cellular links get a smaller lookahead to save data; Wi-Fi buffers aggressively."
+        },
+        "1": {
+          "name": "Battery",
+          "value": "low power ↓",
+          "note": "BatteryObserver shrinks the target when the device is in low-power territory."
+        },
+        "2": {
+          "name": "Bandwidth estimate",
+          "value": "slow link ↑",
+          "note": "A shared DefaultBandwidthMeter adds headroom when the estimated throughput drops."
+        },
+        "3": {
+          "name": "Recent rebuffering",
+          "value": "stall ↑",
+          "note": "Rebuffer recency is tracked inside the LoadControl, so a recent stall buys extra buffer to ride out unstable links."
+        }
+      }
+    },
+    "foundationsLabel": "Built so far",
+    "foundationsTitle": "What already works",
+    "foundationsDescription": "Most of Feishin's feature set is ported and running daily on real libraries.",
+    "foundationsItems": {
+      "0": "Up Next block for songs added with Play next — stays next even in shuffle via a custom ExoPlayer ShuffleOrder",
+      "1": "Track mixes that keep the queue going, ranked by genre, mood and artist similarity",
+      "2": "Favorites and ratings synced with the server; playlists, radio stations and folders fully browsable",
+      "3": "Offline banner, network-aware re-prepare after a stream error and explicit buffering states in the UI"
+    },
+    "limitsLabel": "Honest trade-offs",
+    "limitsTitle": "Known limits",
+    "limitsDescription": "Still in active development — these are the gaps tracked in the repo TODO.",
+    "limitsItems": {
+      "0": "The Jellyfin backend is implemented but not yet tested against a real server",
+      "1": "Crossfade is a single-player volume envelope, not overlapping playback of two tracks",
+      "2": "Transcoding is server-side only: no adaptive bitrate ladder, so bitrate can't change mid-track",
+      "3": "Tablet layout (navigation rail + two-pane), deep links and TV voice search are still on the roadmap"
+    },
+    "platformsLabel": "Get it running",
+    "platformsTitle": "One APK, two form factors",
+    "platformsSubtitle": "Grab the release, point it at your server and you're listening in under a minute.",
+    "platforms": {
+      "phone": {
+        "status": "Ready",
+        "title": "Phone",
+        "targets": "Android 8.0+ (API 26)",
+        "desc": "Install the APK from Releases (allow unknown sources), pick the server type, enter URL and credentials."
+      },
+      "tv": {
+        "status": "Ready",
+        "title": "Android TV",
+        "targets": "Leanback launcher · D-pad",
+        "desc": "The same APK shows up in the TV launcher with its own banner and a remote-first interface."
+      },
+      "build": {
+        "status": "Open source",
+        "title": "Build from source",
+        "targets": "JDK 17 · ./gradlew assembleDebug",
+        "desc": "Android Studio or just JDK 17 + the Android SDK. Release builds are signed only if a local keystore.properties exists."
+      }
+    },
+    "creditsLabel": "Credits",
+    "creditsTitle": "Standing on Feishin's shoulders",
+    "creditsDescription": "All credit for the original app, its design and most of the logic goes to Feishin by jeffvli and its contributors. m-feishin mirrors its behavior on Android and is released under the same GPL-3.0 license.",
+    "faqLabel": "FAQ",
+    "faqTitle": "Common questions",
+    "faqSubtitle": "What to know before pointing m-feishin at your library.",
+    "faq": {
+      "0": {
+        "question": "Which music servers does m-feishin support?",
+        "answer": "Navidrome, Jellyfin and any Subsonic-compatible server. You can save multiple servers and switch between them at any time."
+      },
+      "1": {
+        "question": "Does it work on Android TV?",
+        "answer": "Yes. The same APK installs on phones and TV boxes; on Android TV it appears in the TV launcher with a dedicated interface designed for D-pad navigation."
+      },
+      "2": {
+        "question": "How is it related to Feishin?",
+        "answer": "It is a native Android port of the Feishin desktop player: same server support, same queue logic and same lyrics providers, with the UI rebuilt in Jetpack Compose and playback on Media3."
+      },
+      "3": {
+        "question": "Is it free and open source?",
+        "answer": "Yes. m-feishin is open source under GPL-3.0, the same license as Feishin, and APKs are published on the GitHub Releases page."
+      }
+    },
+    "footer": {
+      "title": "Your music, your server, your phone",
+      "desc": "Follow the port phase by phase, grab the latest APK or build it yourself from the repository on GitHub.",
+      "link_repo": "Open m-feishin on GitHub"
     }
   },
   "Targage": {

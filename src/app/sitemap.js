@@ -17,6 +17,7 @@ const STATIC_ROUTES = [
   { path: '/nintendo', priority: 0.7, changeFrequency: 'monthly' },
   { path: '/targage', priority: 0.7, changeFrequency: 'monthly' },
   { path: '/logpose', priority: 0.8, changeFrequency: 'monthly' },
+  { path: '/m-feishin', priority: 0.8, changeFrequency: 'monthly' },
   { path: '/fishertiger', priority: 0.8, changeFrequency: 'monthly' },
   { path: '/blogs', priority: 0.8, changeFrequency: 'weekly' },
   { path: '/trending-repo', priority: 0.8, changeFrequency: 'weekly' },
