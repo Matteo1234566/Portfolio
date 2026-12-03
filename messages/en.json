@@ -2592,7 +2592,7 @@
           "badge": "Player",
           "title": "PlayerController + PlaybackService",
           "path": "player/",
-          "summary": "A Media3 MediaSessionService with ExoPlayer, an adaptive LoadControl, crossfade envelope, sleep timer and a persisted queue restored on launch.",
+          "summary": "A Media3 MediaSessionService with ExoPlayer, an adaptive LoadControl, crossfade, sleep timer and a persisted queue restored on launch.",
           "contract": "Own playback state and expose it as StateFlows; survive the UI going away."
         }
       },
@@ -2669,7 +2669,7 @@
     "limitsDescription": "Still in active development — these are the gaps tracked in the repo TODO.",
     "limitsItems": {
       "0": "The Jellyfin backend is implemented but not yet tested against a real server",
-      "1": "Crossfade is a single-player volume envelope, not overlapping playback of two tracks",
+      "1": "Crossfade just fades the current track out and the next one in: the two songs never actually play on top of each other",
       "2": "Transcoding is server-side only: no adaptive bitrate ladder, so bitrate can't change mid-track",
       "3": "Tablet layout (navigation rail + two-pane), deep links and TV voice search are still on the roadmap"
     },
